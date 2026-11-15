@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Clone TabNews IA",
+  title: "Clone TabNews",
   description: "Implementação do TabNews para o curso.dev",
 };
 
