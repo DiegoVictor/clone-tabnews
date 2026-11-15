@@ -1,3 +1,3 @@
 export default function Home() {
-  return <main>Clone TabNews IA</main>;
+  return <main>Clone TabNews</main>;
 }
