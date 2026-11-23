@@ -1,4 +1,4 @@
-import HomeEffects from "./home-effects";
+import HomeEffects from './home-effects'
 
 export default function Home() {
   return (
@@ -22,5 +22,5 @@ export default function Home() {
         </a>
       </section>
     </main>
-  );
+  )
 }

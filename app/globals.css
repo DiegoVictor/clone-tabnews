@@ -71,7 +71,9 @@ h1 {
   color: #e0f2fe;
   font-weight: 700;
   text-decoration: none;
-  transition: background 160ms ease, border-color 160ms ease;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease;
 }
 
 .official-link:hover {
