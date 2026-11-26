@@ -3,12 +3,20 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "prepare": "husky",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
     "format": "prettier --write \"app/**/*.{js,jsx,ts,tsx,css,json,md}\" \"*.{js,mjs,json,md,css}\"",
     "format:check": "prettier --check \"app/**/*.{js,jsx,ts,tsx,css,json,md}\" \"*.{js,mjs,json,md,css}\""
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mjs,cjs}": [
+      "prettier --write",
+      "eslint --fix"
+    ],
+    "*.{css,json,md}": "prettier --write"
   },
   "dependencies": {
     "next": "16.2.12",
@@ -23,6 +31,8 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.4.6",
     "eslint-config-prettier": "^10.1.8",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.6.2",
     "prettier": "^3.10.1",
     "typescript": "^5.9.3"
   }
