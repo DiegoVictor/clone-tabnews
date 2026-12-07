@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-const baseUrl = process.env.BASE_URL || 'http://localhost:3000'
+const baseUrl = 'http://localhost:3000'
 
 describe('rotas públicas', () => {
   it('retorna a home com status 200 e o texto de construção', async () => {
