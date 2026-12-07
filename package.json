@@ -7,6 +7,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "test": "npm run test:e2e",
+    "test:e2e": "node scripts/run-e2e.mjs",
     "lint": "eslint .",
     "format": "prettier --write \"app/**/*.{js,jsx,ts,tsx,css,json,md}\" \"*.{js,mjs,json,md,css}\"",
     "format:check": "prettier --check \"app/**/*.{js,jsx,ts,tsx,css,json,md}\" \"*.{js,mjs,json,md,css}\""
@@ -34,6 +36,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.6.2",
     "prettier": "^3.10.1",
+    "vitest": "^3.2.4",
     "typescript": "^5.9.3"
   }
 }

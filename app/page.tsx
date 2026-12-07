@@ -5,7 +5,7 @@ export default function Home() {
     <main className="construction-page">
       <section className="construction-card">
         <span className="eyebrow">Uma nova fase está chegando</span>
-        <h1>Em construção</h1>
+        <h1>Em Construção</h1>
         <p className="message">
           Estamos neste exato momento reconstruindo o TabNews, um lugar na
           internet para quem trabalha com tecnologia e precisa consumir
