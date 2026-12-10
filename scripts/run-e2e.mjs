@@ -1,4 +1,7 @@
 import { spawn } from 'node:child_process'
+import dotenv from 'dotenv'
+
+dotenv.config({ path: '.env.development' })
 
 const port = 3000
 const baseUrl = `http://localhost:${port}`
@@ -6,7 +9,11 @@ let server
 
 const run = (command, args, options = {}) =>
   new Promise((resolve, reject) => {
-    const child = spawn(command, args, { stdio: 'inherit', shell: true, ...options })
+    const child = spawn(command, args, {
+      stdio: 'inherit',
+      shell: true,
+      ...options,
+    })
     child.on('error', reject)
     child.on('exit', (code, signal) => resolve(code ?? (signal ? 1 : 0)))
   })
