@@ -48,6 +48,29 @@ jobs:
   test:
     runs-on: ubuntu-latest
 
+    services:
+      postgres:
+        image: postgres:19
+        env:
+          POSTGRES_DB: clone_tabnews_test
+          POSTGRES_USER: clone_tabnews
+          POSTGRES_PASSWORD: clone_tabnews
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U clone_tabnews -d clone_tabnews_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: clone_tabnews_test
+      POSTGRES_USER: clone_tabnews
+      POSTGRES_PASSWORD: clone_tabnews
+      POSTGRES_SSL: 'false'
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
