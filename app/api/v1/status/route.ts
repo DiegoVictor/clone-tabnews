@@ -6,11 +6,38 @@ const globalForPostgres = globalThis as typeof globalThis & {
   postgresPool?: Pool
 }
 
-const pool =
-  globalForPostgres.postgresPool ??
-  new Pool({
-    connectionString: process.env.DATABASE_URL,
-  })
+const connectionString = process.env.DATABASE_URL
+const connectionUrlConfig = connectionString
+  ? new URL(connectionString)
+  : undefined
+const connectionStringConfig = connectionString
+  ? {
+      connectionString,
+      ...(!connectionUrlConfig?.searchParams.has('sslmode') &&
+      !connectionUrlConfig?.searchParams.has('sslrootcert') &&
+      !connectionUrlConfig?.searchParams.has('sslcert') &&
+      !connectionUrlConfig?.searchParams.has('sslkey')
+        ? { ssl: process.env.POSTGRES_SSL === 'true' }
+        : {}),
+    }
+  : {
+      host: process.env.POSTGRES_HOST,
+      port: process.env.POSTGRES_PORT
+        ? Number(process.env.POSTGRES_PORT)
+        : undefined,
+      database: process.env.POSTGRES_DB,
+      user: process.env.POSTGRES_USER,
+      password: process.env.POSTGRES_PASSWORD,
+      ssl:
+        process.env.POSTGRES_SSL === 'false'
+          ? false
+          : process.env.NODE_ENV === 'production' ||
+              process.env.POSTGRES_SSL === 'true'
+            ? true
+            : undefined,
+    }
+
+const pool = globalForPostgres.postgresPool ?? new Pool(connectionStringConfig)
 
 if (process.env.NODE_ENV !== 'production') {
   globalForPostgres.postgresPool = pool
