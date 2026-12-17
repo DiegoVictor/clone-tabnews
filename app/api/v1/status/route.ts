@@ -6,23 +6,17 @@ const globalForPostgres = globalThis as typeof globalThis & {
   postgresPool?: Pool
 }
 
-const connectionUrlConfig = process.env.DATABASE_URL
-  ? new URL(process.env.DATABASE_URL)
-  : undefined
-const sslMode = connectionUrlConfig?.searchParams.get('sslmode')
-
-if (sslMode && ['prefer', 'require', 'verify-ca'].includes(sslMode)) {
-  connectionUrlConfig?.searchParams.set('sslmode', 'verify-full')
-}
-
-const connectionString = connectionUrlConfig?.toString()
+const connectionString = process.env.DATABASE_URL?.replace(
+  /([?&]sslmode=)(prefer|require|verify-ca)(?=&|$)/i,
+  '$1verify-full',
+)
+const connectionStringHasSslOptions =
+  connectionString &&
+  /[?&](sslmode|sslrootcert|sslcert|sslkey)=/i.test(connectionString)
 const connectionStringConfig = connectionString
   ? {
       connectionString,
-      ...(!connectionUrlConfig?.searchParams.has('sslmode') &&
-      !connectionUrlConfig?.searchParams.has('sslrootcert') &&
-      !connectionUrlConfig?.searchParams.has('sslcert') &&
-      !connectionUrlConfig?.searchParams.has('sslkey')
+      ...(!connectionStringHasSslOptions
         ? { ssl: process.env.POSTGRES_SSL === 'true' }
         : {}),
     }
