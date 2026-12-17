@@ -6,10 +6,16 @@ const globalForPostgres = globalThis as typeof globalThis & {
   postgresPool?: Pool
 }
 
-const connectionString = process.env.DATABASE_URL
-const connectionUrlConfig = connectionString
-  ? new URL(connectionString)
+const connectionUrlConfig = process.env.DATABASE_URL
+  ? new URL(process.env.DATABASE_URL)
   : undefined
+const sslMode = connectionUrlConfig?.searchParams.get('sslmode')
+
+if (sslMode && ['prefer', 'require', 'verify-ca'].includes(sslMode)) {
+  connectionUrlConfig?.searchParams.set('sslmode', 'verify-full')
+}
+
+const connectionString = connectionUrlConfig?.toString()
 const connectionStringConfig = connectionString
   ? {
       connectionString,
