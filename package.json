@@ -2,6 +2,9 @@
   "name": "clone-tabnews",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": "26.x"
+  },
   "scripts": {
     "prepare": "husky",
     "dev": "next dev",
